@@ -27,6 +27,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
       // Material app configuration
       title: 'Flutter Demo',
       themeMode: ThemeMode.dark, // Setting theme mode to dark

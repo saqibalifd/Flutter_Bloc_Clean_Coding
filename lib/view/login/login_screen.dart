@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../bloc/login_bloc/login_bloc.dart';
 
-
 import '../../dependency_injection/locator.dart';
 import 'widget/widgets.dart'; // Importing custom widget components
 
@@ -16,7 +15,6 @@ class LoginScreen extends StatefulWidget {
 
 /// The state of the [LoginScreen] widget.
 class _LoginScreenState extends State<LoginScreen> {
-
   late LoginBloc _loginBlocs;
   final _formKey = GlobalKey<FormState>();
 
@@ -35,7 +33,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       body: BlocProvider(
         create: (_) => _loginBlocs,
@@ -48,11 +45,10 @@ class _LoginScreenState extends State<LoginScreen> {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: <Widget>[
                 const EmailInputWidget(), // Widget for email input field
+                const SizedBox(height: 20), // Widget for password input field
                 const PasswordInputWidget(),
-                const SizedBox(height: 20,),// Widget for password input field
-                SubmitButton(
-                  formKey: _formKey,
-                ), // Widget for submit button
+                const SizedBox(height: 50), // Widget for password input field
+                SubmitButton(formKey: _formKey), // Widget for submit button
               ],
             ),
           ),

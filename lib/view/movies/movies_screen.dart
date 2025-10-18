@@ -62,32 +62,32 @@ class _HomeViewState extends State<MoviesScreen> {
                   return Text(AppLocalizations.of(context)!.noDataFound);
                 }
                 final movieList = state.moviesList.data!;
-
-                return ListView.builder(
+                print(
+                  '****************************${movieList.tvShow.first.imageThumbnailPath.toString()}**************',
+                );
+                return GridView.builder(
                   itemCount: movieList.tvShow.length,
+
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                  ),
                   itemBuilder: (context, index) {
                     final tvShow = movieList.tvShow[index];
                     return Card(
-                      child: ListTile(
-                        leading: NetworkImageWidget(
-                          borderRadius: 5,
-                          imageUrl: tvShow.imageThumbnailPath.toString(),
-                        ), // Widget for displaying network image
-                        title: Text(
-                          tvShow.name.toString(),
-                        ), // Title of the movie
-                        subtitle: Text(
-                          tvShow.network.toString(),
-                        ), // Network of the movie
-                        trailing: Text(
-                          tvShow.status.toString(),
-                        ), // Status of the movie
+                      color: Colors.grey,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          NetworkImageWidget(
+                            borderRadius: 5,
+                            imageUrl: tvShow.imageThumbnailPath.toString(),
+                          ),
+                          Text(tvShow.name.toString()),
+                        ],
                       ),
                     );
                   },
                 );
-              default:
-                return const SizedBox();
             }
           },
         ),

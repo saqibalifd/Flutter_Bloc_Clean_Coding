@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../configs/routes/routes_name.dart'; // Importing the route names
 import '../../../services/storage/local_storage.dart'; // Importing the LocalStorage class for managing local storage
-import 'package:flutter_bloc_clean_coding/l10n/app_localizations.dart';
 
 /// A widget representing the logout button.
 class LogoutButtonWidget extends StatelessWidget {
@@ -20,13 +19,7 @@ class LogoutButtonWidget extends StatelessWidget {
           ); // Navigating to the login screen after clearing token and isLogin value
         });
       },
-      child: Center(
-        child: Text(
-          AppLocalizations.of(
-            context,
-          )!.logout, // Localized text for logout button
-        ),
-      ),
+      child: Center(child: Icon(Icons.logout, color: Colors.red)),
     );
   }
 }
